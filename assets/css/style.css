@@ -1,0 +1,148 @@
+/* assets/css/style.css */
+
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 100px 0;
+    margin-bottom: 50px;
+}
+
+/* Cards */
+.service-card {
+    transition: transform 0.3s;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.portfolio-card {
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.portfolio-card img {
+    transition: transform 0.3s;
+    height: 200px;
+    object-fit: cover;
+}
+
+.portfolio-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.sidebar .nav-link {
+    padding: 10px 15px;
+    margin: 2px 0;
+    border-radius: 5px;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.sidebar .nav-link.active {
+    background-color: #0d6efd;
+}
+
+/* Main Content with Sidebar */
+.flex-grow-1 {
+    margin-left: 250px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        position: static;
+        height: auto;
+    }
+    
+    .flex-grow-1 {
+        margin-left: 0;
+    }
+    
+    .hero-section {
+        padding: 50px 0;
+    }
+}
+
+/* Badges */
+.badge {
+    padding: 5px 10px;
+    font-weight: 500;
+}
+
+/* Tables */
+.table th {
+    background-color: #f8f9fa;
+    border-bottom-width: 2px;
+}
+
+/* Forms */
+.form-control:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+
+/* Rating Stars */
+.rating .form-check-inline {
+    margin-right: 10px;
+}
+
+.rating .form-check-input {
+    margin-right: 5px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Print Styles */
+@media print {
+    .sidebar,
+    .navbar,
+    .btn,
+    footer {
+        display: none !important;
+    }
+    
+    .flex-grow-1 {
+        margin-left: 0 !important;
+    }
+    
+    .card {
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+    }
+}
